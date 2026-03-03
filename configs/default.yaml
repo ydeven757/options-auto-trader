@@ -1,0 +1,63 @@
+project:
+  name: options-auto-trader
+  timezone: America/Los_Angeles
+
+trading:
+  symbols: [SPY, QQQ, TQQQ]
+  initial_cash: 2000.0
+  max_risk_per_trade_pct: 0.03
+  max_daily_loss_pct: 0.04
+
+strategy:
+  active: humbled_style
+  params:
+    directional_spread:
+      fast: 20
+      slow: 100
+      iv: 0.20
+      rate: 0.04
+    unified_breakout_pullback:
+      fast: 20
+      slow: 100
+      regime_fast: 50
+      regime_slow: 200
+      breakout_lookback: 20
+      pullback_ema: 21
+      iv: 0.20
+      rate: 0.04
+    humbled_style:
+      fast: 10
+      slow: 30
+      regime_fast: 50
+      regime_slow: 200
+      breakout_lookback: 20
+      pullback_ema: 9
+      atr_len: 14
+      range_expansion_mult: 1.1
+      iv: 0.20
+      rate: 0.04
+
+data:
+  provider: yfinance
+  fallback_providers: [polygon]
+  cache_enabled: true
+  cache_dir: "results/cache"
+  cache_ttl_live_minutes: 60
+  cache_ttl_bars_hours: 24
+  cache_keep_historical_forever: true
+  start_date: "2010-01-01"
+  end_date: null
+  timeframe: "1d"
+
+backtest:
+  commission_per_contract: 0.65
+  slippage_pct_mid: 0.10
+  trade_every_n_days: 2
+  min_contract_risk: 5.0
+  max_contracts: 10
+  use_option_history: false
+  symbols_per_run: 1
+
+paper:
+  enabled: true
+  run_mode: daily
